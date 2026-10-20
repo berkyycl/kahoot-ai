@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kahoot AI — answer Kahoot questions with the AI model of your choice</title>
+<meta name="description" content="Open-source Chrome extension that answers Kahoot questions with Gemini, Claude, OpenAI, Groq, local models and more. Bring your own API key.">
+<style>
+:root{--bg:#fff;--fg:#1c1b22;--muted:#5d5b6b;--card:#f5f4fa;--accent:#6c3df4;--border:#e3e1ee}
+@media (prefers-color-scheme:dark){:root{--bg:#14131a;--fg:#ececf3;--muted:#a3a1b3;--card:#1d1c26;--accent:#9c7bff;--border:#2d2b3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 64px}
+header{padding:64px 0 32px;text-align:center}
+h1{font-size:2.6rem;margin:0 0 12px;line-height:1.15}
+h2{margin:48px 0 16px;font-size:1.5rem}
+.lead{font-size:1.15rem;color:var(--muted);max-width:620px;margin:0 auto 28px}
+.btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:600;text-decoration:none;margin:4px;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.shots{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.shots img{max-width:100%;border-radius:10px;border:1px solid var(--border)}
+ol li{margin:6px 0}
+code{background:var(--card);border:1px solid var(--border);padding:1px 6px;border-radius:5px;font-size:.9em}
+a{color:var(--accent)}
+.note{background:var(--card);border-left:4px solid var(--accent);padding:14px 18px;border-radius:6px;color:var(--muted)}
+footer{margin-top:48px;color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Kahoot AI</h1>
+  <p class="lead">A Chrome extension that answers Kahoot questions with the AI model of your choice and clicks the right option the moment it appears. Free, open source, bring your own API key.</p>
+  <a class="btn primary" href="https://github.com/berkyycl/kahoot-ai/releases/latest">Download</a>
+  <a class="btn ghost" href="https://github.com/berkyycl/kahoot-ai">View on GitHub</a>
+</header>
+
+<h2>What it does</h2>
+<div class="grid">
+  <div class="card"><h3>Any provider, any model</h3><p>Gemini, Claude, OpenAI, Groq, OpenRouter, Mistral, DeepSeek, xAI, Together, Ollama, LM Studio or any OpenAI-compatible API.</p></div>
+  <div class="card"><h3>Accuracy &amp; Speed modes</h3><p>Accuracy searches the web and thinks longer. Speed prepares the answer during the question intro and clicks within milliseconds.</p></div>
+  <div class="card"><h3>Automatic fallbacks</h3><p>Rate limit or quota hit? The next fallback model or backup provider answers the same question.</p></div>
+  <div class="card"><h3>All common question types</h3><p>Quiz, true/false, multi-select and type-answer, in any language. Can read questions from the host's shared screen.</p></div>
+  <div class="card"><h3>Private by design</h3><p>No server, no analytics, no tracking. Keys stay in your browser; questions go straight to your chosen provider.</p></div>
+  <div class="card"><h3>Local models</h3><p>Run fully on your own machine with Ollama or LM Studio. No key required.</p></div>
+</div>
+
+<h2>Screenshots</h2>
+<div class="shots">
+  <img src="panel.png" alt="On-page panel showing the question, answer and timing" width="440">
+  <img src="settings.png" alt="Settings page with a Gemini main model and a Groq backup" width="300">
+</div>
+
+<h2>Install in 3 steps</h2>
+<ol>
+  <li>Download <code>kahoot-ai.zip</code> from the <a href="https://github.com/berkyycl/kahoot-ai/releases/latest">latest release</a> and unzip it.</li>
+  <li>Open <code>chrome://extensions</code> and enable <strong>Developer mode</strong>.</li>
+  <li>Click <strong>Load unpacked</strong> and pick the unzipped folder, then add your API key in the settings tab that opens.</li>
+</ol>
+<p>Requires Chrome or another Chromium browser (Edge, Brave, Opera, Vivaldi) 120+. Full docs are in the <a href="https://github.com/berkyycl/kahoot-ai#readme">README</a>.</p>
+
+<h2>Responsible use</h2>
+<p class="note">Not affiliated with Kahoot! ASA. Use it in your own games, with friends, or with the host's consent. Using it in quizzes that count for grades or prizes is cheating and goes against Kahoot's Terms of Use. You are responsible for how you use it.</p>
+
+<footer>MIT licensed · <a href="https://github.com/berkyycl/kahoot-ai">Source on GitHub</a></footer>
+</main>
+</body>
+</html>

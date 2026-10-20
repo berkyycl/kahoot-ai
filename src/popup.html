@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kahoot AI settings</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f4fa; --card: #fff; --text: #1d1a24; --muted: #6b6578; --line: #e3dfeb; --field-line: #8d879a;
+      --accent: #46178f; --accent-fg: #46178f; --accent-text: #fff; --ok: #1f7a1f; --err: #c0142f; --field: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #17141d; --card: #221e2b; --text: #ece9f2; --muted: #a59fb3; --line: #37314a; --field-line: #6e6680;
+              --accent: #7c3aed; --accent-fg: #a78bfa; --ok: #6fd36f; --err: #ff7a8a; --field: #1a1722; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: 380px; max-width: 100%; margin: 0 auto; padding: 12px; }
+    header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    header img { width: 24px; height: 24px; }
+    h1 { font-size: 16px; margin: 0; flex: 1; }
+    h2 { font-size: 13px; margin: 14px 0 2px; }
+    #setup { font-size: 12px; }
+    #setup.ok { color: var(--ok); }
+    #setup.err { color: var(--err); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin: 8px 0; }
+    .hint { color: var(--muted); font-size: 12px; margin: 2px 0 6px; }
+    .field { display: block; margin: 8px 0 0; font-weight: 600; font-size: 12px; }
+    .field small { font-weight: 400; color: var(--muted); }
+    input:not([type=checkbox]), select {
+      display: block; width: 100%; margin-top: 3px; padding: 6px 8px; font: inherit; font-weight: 400;
+      color: var(--text); background: var(--field); border: 1px solid var(--field-line); border-radius: 6px;
+    }
+    input:focus, select:focus { outline: 2px solid var(--accent-fg); outline-offset: -1px; }
+    .check { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .row { display: flex; gap: 8px; }
+    .row .field { flex: 1; }
+    .with-button { display: flex; gap: 4px; align-items: stretch; }
+    .with-button input { flex: 1; }
+    button { font: inherit; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; background: var(--accent); color: var(--accent-text); }
+    button.secondary { background: transparent; color: var(--accent-fg); border: 1px solid var(--accent-fg); }
+    button.icon { background: transparent; color: var(--muted); border: 1px solid var(--field-line); padding: 2px 8px; margin-top: 3px; }
+    button:disabled { opacity: .4; cursor: default; }
+    .profile-head { display: flex; align-items: center; gap: 4px; }
+    .profile-head .icon { margin-top: 0; }
+    .spacer { flex: 1; }
+    .key-link, .models-note { display: block; font-weight: 400; font-size: 11px; margin-top: 3px; color: var(--muted); }
+    a { color: var(--accent-fg); }
+    .access { margin-top: 8px; font-size: 12px; color: var(--err); }
+    .test-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+    .result.ok { color: var(--ok); }
+    .result.err { color: var(--err); }
+    details summary { cursor: pointer; font-weight: 600; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/32.png" alt="">
+      <h1>Kahoot AI</h1>
+      <span id="setup" role="status"></span>
+    </header>
+
+    <section class="card">
+      <label class="field">Mode
+        <select name="mode">
+          <option value="accuracy">Accuracy: searches the web, thinks longer</option>
+          <option value="speed">Speed: answers almost instantly, more mistakes</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="enabled"> Answer questions automatically</label>
+      <label class="check"><input type="checkbox" name="autoClick"> Click the answer (off: only highlight it)</label>
+    </section>
+
+    <h2>AI models</h2>
+    <p class="hint">Tried from top to bottom: when one hits a rate limit or fails, the next one answers.</p>
+    <div id="profiles"></div>
+    <button type="button" id="add" class="secondary">+ Add a backup provider</button>
+
+    <details class="card">
+      <summary>Advanced</summary>
+      <label class="check"><input type="checkbox" name="prefetch"> Work on the question during its intro screen</label>
+      <div class="row">
+        <label class="field">Click delay (ms)<input type="number" name="clickDelayMs" min="0" step="50"></label>
+        <label class="field">Search wait (ms)<input type="number" name="researchWaitMs" min="0" step="500"></label>
+        <label class="field">Screen delay (ms)<input type="number" name="captureDelayMs" min="0" step="100"></label>
+      </div>
+    </details>
+    <p class="hint">Settings save as you type. API keys stay in this browser and are sent only to the provider they’re entered for.</p>
+  </main>
+
+  <template id="profile">
+    <section class="card profile">
+      <div class="profile-head">
+        <strong class="title"></strong>
+        <span class="spacer"></span>
+        <button type="button" class="icon up" title="Move up" aria-label="Move up">↑</button>
+        <button type="button" class="icon down" title="Move down" aria-label="Move down">↓</button>
+        <button type="button" class="icon remove" title="Remove" aria-label="Remove">✕</button>
+      </div>
+      <label class="field">Provider <select name="preset"></select></label>
+      <label class="field base">API base URL
+        <input name="baseUrl" type="url" placeholder="https://example.com/v1" spellcheck="false">
+      </label>
+      <div class="access" role="alert" hidden><span></span> <button type="button" class="grant secondary">Allow access</button></div>
+      <label class="field key">API key
+        <span class="with-button">
+          <input name="apiKey" type="password" autocomplete="off" spellcheck="false">
+          <button type="button" class="icon reveal" title="Show or hide the key">Show</button>
+        </span>
+        <a class="key-link" target="_blank" rel="noreferrer">Get a key ↗</a>
+      </label>
+      <label class="field">Model
+        <span class="with-button">
+          <input name="model" autocomplete="off" spellcheck="false" placeholder="Type a model name">
+          <button type="button" class="icon load" title="Load the models this key can use" aria-label="Load the models this key can use">↻</button>
+        </span>
+        <datalist></datalist>
+        <small class="models-note" role="status"></small>
+      </label>
+      <label class="field">Fallback models <small>(optional, comma-separated)</small>
+        <input name="fallbacks" autocomplete="off" spellcheck="false" placeholder="used when the model above is rate limited">
+      </label>
+      <div class="test-row"><button type="button" class="test">Test</button><span class="result" role="status"></span></div>
+    </section>
+  </template>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
